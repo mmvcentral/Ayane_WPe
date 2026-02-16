@@ -67,7 +67,20 @@ This document contains the original Japanese text and English translations for a
 
 ---
 
-## AyaneWP_cmd_AI.txt (Command File)
+## AyaneWP_cmd_AI.txt (Command File) - Mojibake Corrections
+
+The command file was originally Shift-JIS encoded. When read as UTF-8/Latin-1, Japanese text appears as mojibake (e.g., `?z?[???h`). The following mojibake patterns have been replaced with English in the source file. Original Japanese preserved for reference:
+
+| Mojibake (corrupted) | Original (Japanese) | English |
+|----------------------|---------------------|---------|
+| ?z?[???h | リバーサル | Reversal |
+| ?n???g | 地面回復 | Ground recovery |
+| ????g | 空中回復 | Air recovery |
+| ?K?{ | 条件 | Condition |
+
+---
+
+## AyaneWP_cmd_AI.txt (Command File) - Full Comment Translations
 
 | Original (Japanese) | English |
 |---------------------|---------|

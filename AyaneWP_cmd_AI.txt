@@ -708,7 +708,7 @@ trigger1 = animelemtime(10) >= 0
 
 ;---------------------------------------------------------------------------
 ; Light reversal (stand tackle) (light)
-[State -1, Light ?T?}?[]
+[State -1, Light Tackle]
 type = ChangeState
 value = 1050
 TriggerAll = Var(51) = 1
@@ -1708,7 +1708,7 @@ trigger2 = movecontact
 
 ;---------------------------------------------------------------------------
 ; Strong reversal (crouch) (light)
-[State -1, Light ?T?}?[]
+[State -1, Light Tackle]
 type = ChangeState
 value = 1100
 TriggerAll = Var(51) != 1
@@ -1721,7 +1721,7 @@ trigger1 = ctrl
 
 ;---------------------------------------------------------------------------
 ; Strong reversal (crouch) (strong)
-[State -1, Light ?T?}?[]
+[State -1, Light Tackle]
 type = ChangeState
 value = 1110
 TriggerAll = Var(51) != 1
@@ -1734,7 +1734,7 @@ trigger1 = ctrl
 
 ;---------------------------------------------------------------------------
 ; Light reversal (stand tackle) (light)
-[State -1, Light ?T?}?[]
+[State -1, Light Tackle]
 type = ChangeState
 value = 1050
 TriggerAll = Var(51) != 1
@@ -1746,8 +1746,8 @@ trigger2 = movecontact
 ;trigger2 = var(41) != 0
 
 ;---------------------------------------------------------------------------
-;?e????i?w?T?}?[?j?i???j
-[State -1, Light ?T?}?[]
+; Light reversal (stand tackle) (strong)
+[State -1, Light Tackle]
 type = ChangeState
 value = 1060
 TriggerAll = Var(51) != 1
@@ -1879,7 +1879,7 @@ trigger1 = stateno = 50
 trigger1 = var(50) = 2
 
 ;---------------------------------------------------------------------------
-; Run Back?O
+; Run Fwd (air)
 [State -1, Run Fwd]
 type = ChangeState
 value = 60
@@ -1892,7 +1892,7 @@ trigger1 = stateno = 50
 trigger1 = var(50) = 2
 
 ;---------------------------------------------------------------------------
-; Run Back??
+; Run Back (air)
 [State -1, Run back]
 type = ChangeState
 value = 65
@@ -1907,7 +1907,7 @@ trigger1 = var(50) = 2
 ;===========================================================================
 
 ;---------------------------------------------------------------------------
-; Grab???i?_?b?V?????j
+; Triple KF Palm (run)
 [State -1, ]
 type = ChangeState
 value = 1010
@@ -2174,7 +2174,7 @@ trigger2 = (stateno = 430) && movecontact && (AnimElemTime(3)  > 1)
 trigger3 = (stateno = 400) && movecontact && (AnimElemTime(2)  > 1) 
 
 ;---------------------------------------------------------------------------
-; Grab?w?????@??L?b?N
+; Stand facing light kick
 [State -1, Stand Light Kick]
 type = ChangeState
 value = 230
@@ -2325,7 +2325,7 @@ trigger5 = var(41) = 1
 
 
 ;---------------------------------------------------------------------------
-; Crouching strong kick?A?g
+; Crouching strong kick chain
 [State -1, ]
 type = varset
 TriggerAll = Var(51) != 1
@@ -2457,7 +2457,7 @@ trigger1 = stateno != 107
 ;trigger1 = ctrl
 
 ;---------------------------------------------------------------------------
-; Facing walk??
+; Facing crouch
 [State -1, ]
 type = ChangeState
 value = 13
@@ -2471,11 +2471,13 @@ trigger1 = statetype = S
 
 
 ;---------------------------------------------------------------------
-;----------------------------------------------------------???AI?p
+;----------------------------------------------------------
+; AI controller section
 
 
 
-;-------------------------------------------------------AI?p
+;-------------------------------------------------------
+; AI controller
 
 
 
@@ -2500,36 +2502,36 @@ trigger1 = stateno = 0
 
 
 ;---------------------------------------------------------------------------
-[State -1, ?n???g] ; Grab???x???A?v????
+[State -1, Ground recovery] ; Ground recovery - AI
 type = ChangeState
 value = 5200
-triggerall = stateno = 5050 ;??g?????t????X?e?[?g ?K?{
+triggerall = stateno = 5050 ; HIT_FALL state condition
 triggerall = roundstate = 2
 triggerall = var(51) = 1
-triggerall = vel Y > 0  ;?K?{
-triggerall = alive      ;?K?{
-triggerall = canrecover ;?K?{
-triggerall = pos Y < ifelse((anim = [5051,5059])||(anim = [5061,5069]), 0, 25) ;?K?{
-triggerall = pos Y >= -20 ;?K?{
+triggerall = vel Y > 0  ; Condition
+triggerall = alive      ; Condition
+triggerall = canrecover ; Condition
+triggerall = pos Y < ifelse((anim = [5051,5059])||(anim = [5061,5069]), 0, 25) ; Condition
+triggerall = pos Y >= -20 ; Condition
 trigger1   = Random < 20
 trigger2   = var(53) = [0,GetHitVar(hitcount)*5]
 trigger2   = GetHitVar(hitcount) >= 8
-trigger2   = enemy,hitdefattr = SC, AA, AT, AP ; Grab?n??U???????????
+trigger2   = enemy,hitdefattr = SC, AA, AT, AP ; Ground recovery from standing hit
 
 
 ;---------------------------------------------------------------------------
-[State -1, ????g] ; Grab???x???A?v????
+[State -1, Air recovery] ; Air recovery - AI
 type = ChangeState
 value = 5210
 triggerall = stateno = 5050
 triggerall = roundstate = 2
 triggerall = var(51) = 1
-triggerall = vel Y > -1 ;?K?{
+triggerall = vel Y > -1 ; Condition
 triggerall = alive      ;?K?{
 triggerall = canrecover ;?K?{
-triggerall = pos Y = [-120,-20) ;?iPos Y < -20?j???????????s??????
+triggerall = pos Y = [-120,-20) ; (Pos Y < -20) mid-air condition
 trigger1   = Random < 20
-trigger2   = p2bodydist X = [-90,90] ; GrabU?????????
+trigger2   = p2bodydist X = [-90,90] ; Opponent in range
 trigger2   = var(53) = [0,GetHitVar(hitcount)*5]
 trigger2   = GetHitVar(hitcount) >= 8
 trigger2   = enemy,hitdefattr = SA, AA, AT, AP ; Grab??u??U?????????
