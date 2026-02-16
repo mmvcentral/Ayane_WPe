@@ -1,0 +1,32 @@
+; Please write character description here
+[Info]
+name = "AyaneWP"        ; Character name
+displayname = "Ayane WP" ; Displayed character name
+versiondate = 1,9,2011    ; Character update date
+author = "Akkin"         ; Character creator name
+pal.defaults = 1,3,4,2,5,6,7,8,9,10,11,12     ; Default palettes for character
+
+; Files for the player
+[Files]
+cmd     = AyaneWP_cmd_AI.txt   ; Character commands
+cns     = AyaneWP.cns   ; Character controller
+st      = AyaneWP.cns   ; Character controller
+st1     = config.cns
+st2     = power.cns
+stcommon = AyaneWP_common.cns  ; Common (shared)
+
+sprite  = AyaneWPe.sff   ; Character sprites
+anim    = AyaneWPe.air   ; Character animations
+sound   = AyaneWP.snd   ; Character sounds
+pal1    = act/AyaneWP01.act  ; Character colors (max 12)
+pal2    = act/AyaneWP02.act
+pal3    = act/AyaneWP03.act
+pal4    = act/AyaneWP04.act
+pal5    = act/AyaneWP05.act
+pal6    = act/AyaneWP06.act
+pal7    = act/AyaneWP07.act
+pal8    = act/AyaneWP08.act
+pal9    = act/AyaneWP09.act
+pal10    = act/AyaneWP10.act
+pal11    = act/AyaneWP11.act
+pal12    = act/AyaneWP12.act

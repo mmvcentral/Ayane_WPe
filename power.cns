@@ -1,0 +1,85 @@
+; Power charge
+; First press the controller to enter this stage, then charge fills power.
+; However, if you keep holding, the charge skill will execute at regular intervals
+; The first controller uses "release controller" command to execute the skill.
+;
+
+[Statedef 2000]
+type    = S
+movetype= I
+physics = S
+juggle  = 0
+poweradd= 0
+ctrl = 0
+velset = 0,0
+anim = 2000
+sprpriority = 2
+
+[State 2000, Hurt 11]; Charge power
+type = powerAdd
+triggerall = power < 3000
+trigger1 = animelemtime(1) > 1 
+value = 8
+
+[State 2000, 11];3000MAX
+type = PowerSet
+trigger1 = power > 3000
+trigger1 = 1 
+value = 3000
+
+[State 2000, 1]
+type = Explod
+trigger1 = NumExplod(130) = 0
+anim = F130
+facing = -1
+postype = P1
+pos = 0, 0
+scale = 1,1
+sprpriority = 5
+ownpal = 1
+ID = 130
+
+[State 2000, 3]
+type = PlaySnd
+trigger1 = Time = 10
+value = 8, 3
+channel = 4
+
+[State 2000, 3]
+type = PlaySnd
+trigger1 = AnimElem = 1
+value = 700, 0
+channel = 3
+
+
+[State 2000, 4]; If release controller or power max, transition to normal move
+type = ChangeState
+trigger1 = (command != "holdz") && var(51) != 1
+trigger2 = power >= 3000
+trigger3 = (random%10 > 3 ) && time >100 && var(51) = 1
+trigger4 = var(51) = 1 && InGuardDist
+trigger5 = (command = "a" || command = "b" || command = "x" || command = "y"  ) && var(51) != 1
+value = 2001
+ctrl = 0
+
+[Statedef 2001]
+type    = S
+movetype= I
+physics = S
+juggle  = 0
+poweradd= 0
+ctrl = 0
+velset = 0,0
+anim = 2000
+sprpriority = 2
+
+[State 2001, 0]
+type = StopSnd
+trigger1 = stateno != 2000
+channel = 3
+
+[State 2001, 1];
+type = ChangeState
+trigger1 = time = 1
+value = 0
+ctrl = 1
